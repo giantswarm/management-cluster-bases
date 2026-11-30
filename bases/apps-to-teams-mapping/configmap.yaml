@@ -259,6 +259,7 @@ data:
   strimzi-kafka-operator: atlas
   sveltos-dashboard: honeybadger
   sveltos: honeybadger
+  swarmshop: bumblebee
   team-stamper: honeybadger
   tekton-dashboard-loki-proxy: tenet
   teleport-exporter: shield
