@@ -93,6 +93,7 @@ data:
   cluster-proxmox: rocket
   cluster-vsphere: rocket
   cluster: tenet
+  connector-manager: bumblebee
   coredns-app: cabbage
   coredns-extensions: cabbage
   credential-api: bumblebee
