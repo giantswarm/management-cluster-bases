@@ -8,9 +8,10 @@ HELM := ./bin/helm
 YQ := ./bin/yq
 YQ_VERSION := 4.31.2
 
-# Needs `devctl reservation check-extras`, which came with v8.168.0.
+# Needs `devctl reservation check-extras` (v8.168.0+) with its bundle checks
+# (v8.176.0+); v8.177.6 also knows the force upgrade blocks that reserve writes.
 DEVCTL := ./bin/devctl
-DEVCTL_VERSION ?= v8.170.0
+DEVCTL_VERSION ?= v8.177.6
 
 GNU_SED := $(shell sed --version 1>/dev/null 2>&1; echo $$?)
 OS ?= $(shell go env GOOS 2>/dev/null || echo linux)
@@ -56,8 +57,10 @@ $(BUILD_COLLECTIONS_TARGETS): $(KUSTOMIZE) ## Build the collections overlay of a
 #
 # A changed extras or collections overlay gets `devctl reservation check-extras`: reservation
 # blocks must stay the last patches, as a patch after one can move the reserved
-# source off its dev build. devctl checks this only when it writes a block, so a
-# hand edit would otherwise go unnoticed until the next reservation command.
+# source off its dev build. On a bundle HelmRelease, the reservation post-renderers
+# must also stay the last entries of spec.postRenderers. devctl checks this only
+# when it writes a block, so a hand edit would otherwise go unnoticed until the
+# next reservation command.
 .PHONY: build-changed-collections
 build-changed-collections: ## Build the collections overlay, and check the reservation blocks of the collections and extras, of every management cluster changed since DIFF_BASE
 	@echo "====> $@"
