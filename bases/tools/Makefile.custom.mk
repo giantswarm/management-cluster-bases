@@ -8,8 +8,8 @@ HELM := ./bin/helm
 YQ := ./bin/yq
 YQ_VERSION := 4.31.2
 
-# Needs `devctl reservation check-extras`, which came with v8.168.0, and its
-# bundle checks, which work with the force upgrade blocks of v8.177.6.
+# Needs `devctl reservation check-extras` (v8.168.0+) with its bundle checks
+# (v8.176.0+); v8.177.6 also knows the force upgrade blocks that reserve writes.
 DEVCTL := ./bin/devctl
 DEVCTL_VERSION ?= v8.177.6
 
