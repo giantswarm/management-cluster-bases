@@ -11,7 +11,7 @@ YQ_VERSION := 4.31.2
 # Needs `devctl reservation check-extras` (v8.168.0+) with its bundle checks
 # (v8.176.0+); v8.177.6 also knows the force upgrade blocks that reserve writes.
 DEVCTL := ./bin/devctl
-DEVCTL_VERSION ?= v8.177.6
+DEVCTL_VERSION ?= v8.178.1
 
 GNU_SED := $(shell sed --version 1>/dev/null 2>&1; echo $$?)
 OS ?= $(shell go env GOOS 2>/dev/null || echo linux)
