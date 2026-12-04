@@ -146,7 +146,6 @@ data:
   happa: bumblebee
   headlamp: planeteers
   hello-world: honeybadger
-  helm-mcp-lib: bumblebee
   hr-recovery-controller: bumblebee
   image-distribution-operator: rocket
   important-service: honeybadger
