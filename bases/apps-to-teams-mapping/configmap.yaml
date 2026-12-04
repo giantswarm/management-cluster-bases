@@ -114,7 +114,6 @@ data:
   dns-operator-route53: rocket
   docs-indexer-app: bumblebee
   docs-proxy-app: bumblebee
-  dra-driver-nvidia-gpu: planeteers
   encryption-config-hasher: tenet
   encryption-provider-operator: tenet
   envoy-gateway: cabbage
