@@ -17,9 +17,9 @@ data:
   agentgateway-crds: bumblebee
   agentgateway: bumblebee
   ailefroide-app: chapter-se
-  alertmanager-to-github: atlas
-  alloy-podlogs-crds: atlas
-  alloy: atlas
+  alertmanager-to-github: moose
+  alloy-podlogs-crds: moose
+  alloy: moose
   app-admission-controller: honeybadger
   app-exporter: honeybadger
   app-operator: honeybadger
@@ -103,7 +103,7 @@ data:
   crossplane: honeybadger
   csi-driver-nfs: rocket
   csi-external-snapshotter-app: rocket
-  dashboards: atlas
+  dashboards: moose
   debug-toolbox: planeteers
   deletion-blocker-operator: rocket
   devctl: honeybadger
@@ -126,7 +126,7 @@ data:
   external-dns-crossplane-resources: cabbage
   external-secrets: honeybadger
   falco: shield
-  fluent-logshipping-app: atlas
+  fluent-logshipping-app: moose
   flux-app: honeybadger
   flux-operator: honeybadger
   fulfillment: planeteers
@@ -141,7 +141,7 @@ data:
   gpu-node-pool: bumblebee
   gpu-operator: tenet
   grafana-organization: shield
-  grafana: atlas
+  grafana: moose
   handbook: up
   happa: bumblebee
   headlamp: planeteers
@@ -163,7 +163,7 @@ data:
   karpenter-bundle: phoenix
   karpenter-crossplane-resources: phoenix
   karpenter: phoenix
-  keda: atlas
+  keda: moose
   klaus-gateway: bumblebee
   konfigure-operator: honeybadger
   kserve-crd: bumblebee
@@ -172,7 +172,7 @@ data:
   kserve-resources: bumblebee
   kserve-runtime-configs: bumblebee
   kube-downscaler: planeteers
-  kube-prometheus-stack: atlas
+  kube-prometheus-stack: moose
   kube-state-metrics: tenet
   kube-vip-cloud-provider: rocket
   kube-vip: rocket
@@ -182,22 +182,22 @@ data:
   kyverno-playground: shield
   kyverno-policies-connectivity: cabbage
   kyverno-policies-dx: honeybadger
-  kyverno-policies-observability: atlas
+  kyverno-policies-observability: moose
   kyverno-policies-ux: honeybadger
   kyverno-policies: shield
   kyverno-policy-operator: shield
   kyverno: shield
   local-path-provisioner: rocket
-  loki: atlas
+  loki: moose
   marge: bumblebee
   mcp-capi: bumblebee
   mcp-kubernetes: bumblebee
-  mcp-observability-platform: atlas
-  mcp-prometheus: atlas
+  mcp-observability-platform: moose
+  mcp-prometheus: moose
   mcp-timescale: bumblebee
-  metrics-server-app: atlas
+  metrics-server-app: moose
   microservices-demo-app: cabbage
-  mimir: atlas
+  mimir: moose
   model-manager: bumblebee
   multus-cni: rocket
   muster-crds: bumblebee
@@ -208,29 +208,30 @@ data:
   node-exporter-app: tenet
   node-problem-detector: phoenix
   nos: planeteers
-  observability-bundle: atlas
-  observability-operator: atlas
-  observability-platform-api: atlas
-  observability-policies: atlas
+  observability-bundle: moose
+  observability-operator: moose
+  observability-platform-api: moose
+  observability-platform: moose
+  observability-policies: moose
   oncall-shift-reporter: planeteers
   openssf-scorecard-exporter: shield
   operational-load-exporter: planeteers
   organization-operator: shield
-  pagerduty-mcp-server: atlas
-  pg-cluster-recovery-test: atlas
-  plugin-barman-cloud: atlas
+  pagerduty-mcp-server: moose
+  pg-cluster-recovery-test: moose
+  plugin-barman-cloud: moose
   policy-api-crds: shield
   policy-meta-operator: shield
   priority-classes: tenet
   pro: planeteers
   prometheus-blackbox-exporter: phoenix
-  prometheus-operator-crd: atlas
-  prometheus-remotewrite: atlas
-  prometheus-rules: atlas
+  prometheus-operator-crd: moose
+  prometheus-remotewrite: moose
+  prometheus-rules: moose
   proxmox-cloud-controller-manager: rocket
   proxmox-csi-plugin: rocket
   proxysocks: cabbage
-  pyroscope: atlas
+  pyroscope: moose
   rancher-fleet: rocket
   rbac-bootstrap: shield
   rbac-operator: shield
@@ -250,14 +251,14 @@ data:
   search-mcp: bumblebee
   security-bundle: shield
   security-profiles-operator: shield
-  silence-operator: atlas
+  silence-operator: moose
   sitesearch: bumblebee
   skill-manager: bumblebee
-  sloth-rules: atlas
-  sloth: atlas
+  sloth-rules: moose
+  sloth: moose
   squid-proxy: phoenix
   starboard-exporter: shield
-  strimzi-kafka-operator: atlas
+  strimzi-kafka-operator: moose
   sveltos-dashboard: honeybadger
   sveltos: honeybadger
   swarmshop: bumblebee
@@ -267,7 +268,7 @@ data:
   teleport-kube-agent: shield
   teleport-operator: shield
   teleport-tbot: shield
-  tempo: atlas
+  tempo: moose
   test-app: honeybadger
   toolchain-manager: bumblebee
   trivy-operator: shield
