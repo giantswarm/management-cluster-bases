@@ -224,7 +224,7 @@ spec:
           - name: app
             value: mcp-observability-platform
           - name: team
-            value: atlas
+            value: moose
       mimir:
         variables:
           - name: app
