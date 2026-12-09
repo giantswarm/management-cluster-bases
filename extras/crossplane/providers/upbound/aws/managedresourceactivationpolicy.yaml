@@ -1,0 +1,55 @@
+# Restricts which managed resource definitions (MRDs) of the installed
+# providers become CRDs on the management cluster. Only applies to providers
+# with the SafeStart capability (Upbound AWS from v2.0.0), so it has no effect
+# while the providers are on v1. Management clusters that need more kinds add
+# a policy of their own; policies are combined.
+apiVersion: apiextensions.crossplane.io/v1alpha1
+kind: ManagedResourceActivationPolicy
+metadata:
+  name: default
+spec:
+  activate:
+    # upbound-provider-aws-acm
+    - certificates.acm.aws.upbound.io
+    # upbound-provider-aws-cloudfront
+    - distributions.cloudfront.aws.upbound.io
+    - originaccessidentities.cloudfront.aws.upbound.io
+    # upbound-provider-aws-cloudwatchevents, upbound-provider-aws-cloudwatchlogs
+    - rules.cloudwatchevents.aws.upbound.io
+    - targets.cloudwatchevents.aws.upbound.io
+    - groups.cloudwatchlogs.aws.upbound.io
+    # upbound-provider-aws-ec2
+    - securitygroups.ec2.aws.upbound.io
+    - securitygrouprules.ec2.aws.upbound.io
+    - securitygroupingressrules.ec2.aws.upbound.io
+    - securitygroupegressrules.ec2.aws.upbound.io
+    # upbound-provider-aws-efs
+    - filesystems.efs.aws.upbound.io
+    - mounttargets.efs.aws.upbound.io
+    # upbound-provider-aws-iam
+    - roles.iam.aws.upbound.io
+    - rolepolicies.iam.aws.upbound.io
+    - policies.iam.aws.upbound.io
+    - instanceprofiles.iam.aws.upbound.io
+    - openidconnectproviders.iam.aws.upbound.io
+    - users.iam.aws.upbound.io
+    - userpolicyattachments.iam.aws.upbound.io
+    - accesskeys.iam.aws.upbound.io
+    # upbound-provider-aws-route53
+    - records.route53.aws.upbound.io
+    # upbound-provider-aws-s3
+    - buckets.s3.aws.upbound.io
+    - bucketlifecycleconfigurations.s3.aws.upbound.io
+    - bucketobjects.s3.aws.upbound.io
+    - bucketownershipcontrols.s3.aws.upbound.io
+    - bucketpolicies.s3.aws.upbound.io
+    - bucketpublicaccessblocks.s3.aws.upbound.io
+    - bucketserversideencryptionconfigurations.s3.aws.upbound.io
+    # upbound-provider-aws-sqs
+    - queues.sqs.aws.upbound.io
+    - queuepolicies.sqs.aws.upbound.io
+    # Providers outside the Upbound AWS family that management clusters add
+    # themselves (provider-kubernetes, provider-sql, the classic
+    # crossplane-provider-aws, provider-pagerduty) keep all their kinds. The
+    # match uses filepath.Match, so "*" also spans the dots in the group.
+    - "*.crossplane.io"
