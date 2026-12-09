@@ -35,9 +35,7 @@ In the installation's config repository:
 In the installation's directory of its management-clusters repository, under `extras/`:
 
 - The Namespace `mcp-observability-platform`. The Secret below needs it before the HelmRelease creates it.
-- The SOPS-encrypted Secret `mcp-observability-platform-oauth-credentials` in `mcp-observability-platform`, with the keys:
-  - `clientSecret`: the Dex client secret. The chart reads it from `oauth.dex.existingSecret`.
-  - `encryptionKey`: the OAuth encryption key. The chart reads it from `oauth.encryption.existingSecret`.
+- The SOPS-encrypted Secret `mcp-observability-platform-oauth-credentials` in `mcp-observability-platform`, with the key `clientSecret`: the Dex client secret. The chart reads it from `oauth.dex.existingSecret`.
 - The SOPS-encrypted Secret `dex-client-mcp-observability-platform` in `giantswarm`, with the key `secret`: the same value as `clientSecret`.
 
 ### Without the Secret
