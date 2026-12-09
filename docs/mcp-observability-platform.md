@@ -54,14 +54,16 @@ The new HelmRelease uses the same release name and namespace.
 graveler moves to this HelmRelease in this order:
 
 1. Release observability-operator with the JWT org mapping on, grafana-app with `grafanaMcp`, and the first jwt release of mcp-observability-platform.
-2. Delete the hand-applied `grafana-mcp` objects in `monitoring`. Then merge the shared-configs change that enables `grafanaMcp` (fleet switch 1). Helm does not adopt objects it did not create.
-3. Run the lockstep Grafana upgrade check on graveler.
-4. Merge the graveler Secrets in https://github.com/giantswarm/giantswarm-management-clusters/pull/3018
-   This rotates the Dex client secret. MCP sign-ins on graveler fail and running sessions end until step 6 installs the new release.
-5. Delete the hand-installed release and its leftover Secret:
+2. Resume the suspended Flux HelmRelease `observability-operator` in `giantswarm`. Flux installs the released operator. The operator writes the org mapping Secret that `grafana-mcp` needs.
+   - `flux resume helmrelease observability-operator -n giantswarm`
+3. Delete the hand-applied `grafana-mcp` objects in `monitoring`. Then merge the shared-configs change that enables `grafanaMcp` (fleet switch 1). Helm does not adopt objects it did not create.
+4. Run the lockstep Grafana upgrade check on graveler.
+5. Merge the graveler Secrets in https://github.com/giantswarm/giantswarm-management-clusters/pull/3018
+   This rotates the Dex client secret. MCP sign-ins on graveler fail and running sessions end until step 7 installs the new release.
+6. Delete the hand-installed release and its leftover Secret:
    - `helm uninstall mcp-observability-platform -n mcp-observability-platform`
    - `kubectl -n mcp-observability-platform delete secret mcp-observability-platform-valkey-auth`
-6. Merge the stage change (fleet switch 2). Flux installs the server on graveler and on every other installation.
+7. Merge the stage change (fleet switch 2). Flux installs the server on graveler and on every other installation.
 
 ## Rollback
 
