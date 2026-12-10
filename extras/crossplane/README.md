@@ -66,7 +66,7 @@ patches:
         path: "./management-clusters/MC_NAME/crossplane/providers"
         postBuild:
           substitute:
-            awsversion: 1.23.2
+            awsversion: 2.0.2
             kubernetesversion: 0.9.0
             azureversion: 0.0.0
             gcpversion: 0.0.0
@@ -247,7 +247,7 @@ spec:
   revisionActivationPolicy: Automatic
   revisionHistoryLimit: 0
   skipDependencyResolution: true
-  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-ec2:v1.23.2
+  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-ec2:v2.0.2
   runtimeConfigRef:
     name: upbound-provider-aws
 ```
@@ -259,6 +259,15 @@ it is deployed correctly.
 resources:
 - ec2.yaml
 ```
+
+From v2.0.0, Crossplane only creates CRDs for the kinds of the Upbound AWS
+providers that a `ManagedResourceActivationPolicy` lists (kinds that already
+have a CRD keep it). If the kinds you need are not in the base's `default`
+policy, add a policy of your own, see
+[Managed resource activation](./providers/upbound/aws/docs/README.md#managed-resource-activation).
+Keep the family members you add on the same version as the base's family
+provider. The base itself keeps `s3`, `cloudfront` and `route53` on v1 for
+now, the comments in their files say why.
 
 Commit these changes to git and raise a PR to have this merged into the main
 branch. Once your PR is accepted and merged, crossplane will deploy to your

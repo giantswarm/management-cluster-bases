@@ -10,6 +10,11 @@ spec:
   revisionActivationPolicy: Automatic
   revisionHistoryLimit: 1
   skipDependencyResolution: true
+  # Stays on v1 together with the crossplane-fn-irsa composition: v2 removes
+  # spec.forProvider.region from Distribution and OriginAccessIdentity, which
+  # v1 requires and the composition sets. Crossplane applies composed resources with server-side
+  # apply, which rejects undeclared fields, so the provider and the
+  # composition have to move together.
   package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-cloudfront:v1.23.2
   runtimeConfigRef:
     name: upbound-provider-aws

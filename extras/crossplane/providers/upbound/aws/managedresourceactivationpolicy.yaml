@@ -1,8 +1,8 @@
 # Restricts which managed resource definitions (MRDs) of the installed
 # providers become CRDs on the management cluster. Only applies to providers
-# with the SafeStart capability (Upbound AWS from v2.0.0), so it has no effect
-# while the providers are on v1. Management clusters that need more kinds add
-# a policy of their own; policies are combined.
+# with the SafeStart capability (Upbound AWS from v2.0.0); members still on v1
+# keep all their kinds. Management clusters that need more kinds add a policy
+# of their own; policies are combined.
 apiVersion: apiextensions.crossplane.io/v1alpha1
 kind: ManagedResourceActivationPolicy
 metadata:
@@ -11,7 +11,7 @@ spec:
   activate:
     # upbound-provider-aws-acm
     - certificates.acm.aws.upbound.io
-    # upbound-provider-aws-cloudfront
+    # upbound-provider-aws-cloudfront (IRSA, still v1, listed for the move to v2)
     - distributions.cloudfront.aws.upbound.io
     - originaccessidentities.cloudfront.aws.upbound.io
     # upbound-provider-aws-cloudwatchevents, upbound-provider-aws-cloudwatchlogs
@@ -35,9 +35,9 @@ spec:
     - users.iam.aws.upbound.io
     - userpolicyattachments.iam.aws.upbound.io
     - accesskeys.iam.aws.upbound.io
-    # upbound-provider-aws-route53
+    # upbound-provider-aws-route53 (IRSA, still v1, listed for the move to v2)
     - records.route53.aws.upbound.io
-    # upbound-provider-aws-s3
+    # upbound-provider-aws-s3 (still v1, listed for the move to v2)
     - buckets.s3.aws.upbound.io
     - bucketlifecycleconfigurations.s3.aws.upbound.io
     - bucketobjects.s3.aws.upbound.io
