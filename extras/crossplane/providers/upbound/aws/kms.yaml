@@ -10,6 +10,6 @@ spec:
   revisionActivationPolicy: Automatic
   revisionHistoryLimit: 1
   skipDependencyResolution: true
-  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-kms:v1.23.2
+  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-kms:v2.0.2
   runtimeConfigRef:
     name: upbound-provider-aws
