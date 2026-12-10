@@ -6,6 +6,7 @@ metadata:
   name: apps-to-teams-mapping
   namespace: giantswarm
 data:
+  access-prober: shield
   agent-manager: bumblebee
   agent-mem-experiments: honeybadger
   agent-platform-connectivity: bumblebee
