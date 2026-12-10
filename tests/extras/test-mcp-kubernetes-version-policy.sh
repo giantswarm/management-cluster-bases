@@ -40,7 +40,10 @@ done <<'VERSIONS'
 1.18.0 true
 1.18.1 true
 1.19.0 true
-1.19.1 false
+1.19.2 true
+1.20.0 true
+1.20.1 false
+1.20.0-rc.12 false
 1.19.0-rc.1 false
 1.18.0-rc.11 false
 1.17.0-rc.1 false
