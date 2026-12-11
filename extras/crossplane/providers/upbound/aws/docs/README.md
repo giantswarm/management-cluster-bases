@@ -253,6 +253,14 @@ kubectl get bucketlifecycleconfigurations.v1beta1.s3.aws.upbound.io
 kubectl -n crossplane delete pod -l pkg.crossplane.io/provider=upbound-provider-aws-s3
 ```
 
+Once the status is fixed and the objects reconcile again, v2 updates every
+`BucketLifecycleConfiguration` whose spec sets no `filter` once: v1 observed
+the rule with an empty `filter` (`prefix: ""`), and v2 writes it without one.
+Both apply the rule to all objects in the bucket, and rule IDs, status and day
+counts stay the same. Expect one `UpdatedExternalResource` event per object
+and none on the polls after it. Objects whose spec sets `filter` were not
+tested.
+
 ## Using `crossplane` with IAM Roles for Service Accounts
 
 If you wish to use `IRSA` with the provider (recommended) you will first need
