@@ -117,10 +117,10 @@ kube-apiserver memory.
 
 The policy only applies to providers with the `SafeStart` capability, which
 the Upbound AWS providers have from v2.0.0. Providers still on v1 keep all
-their kinds active, whatever the policy lists: `s3` (v2 breaks
-`BucketLifecycleConfiguration`), `cloudfront` and `route53` (v2 removes
-`spec.forProvider.region`, which the `crossplane-fn-irsa` composition sets),
-and members a management cluster adds itself with `${awsversion}` below v2.
+their kinds active, whatever the policy lists: `cloudfront` and `route53`
+(v2 removes `spec.forProvider.region`, which the `crossplane-fn-irsa`
+composition sets), and members a management cluster adds itself with
+`${awsversion}` below v2.
 
 To use a kind that is not listed, add a policy of your own next to the
 provider in your management clusters repository. Policies are combined: an MRD
@@ -187,6 +187,70 @@ kind keeps logging errors for it until it restarts:
 
 ```nohighlight
 kubectl -n crossplane delete pod -l pkg.crossplane.io/provider
+```
+
+
+## Moving `s3` to v2
+
+Two things break when `upbound-provider-aws-s3` moves from v1 to v2.
+
+**Before the bump**, move manifests that write `BucketLifecycleConfiguration`
+at `v1beta2` to `v1beta1`, and let Flux or Helm apply them. v2 turns
+`rule[].expiration`, `filter`, `abortIncompleteMultipartUpload` and
+`noncurrentVersionExpiration` at `v1beta2` from objects into arrays, so a
+`v1beta2` manifest written for v1 is rejected. `v1beta1` keeps its structure.
+The apply also rewrites the object's managed fields to `v1beta1`, which keeps
+the status fix below away from the conversion webhook. This lists who writes
+which version:
+
+```nohighlight
+kubectl get bucketlifecycleconfigurations.v1beta1.s3.aws.upbound.io -o json --show-managed-fields \
+  | jq -r '.items[] | .metadata.name + " " + ([(.metadata.managedFields // [])[] | select(.manager != "provider") | .manager + "@" + .apiVersion] | unique | join(","))'
+```
+
+In v2, `filter[].objectSizeGreaterThan`, `filter[].objectSizeLessThan` and
+`newerNoncurrentVersions` are numbers at both versions, in v1 they are
+strings. A manifest that sets them has to change together with the bump.
+
+**After the bump**, fix the status. The v1 provider wrote empty strings for
+these fields into `status.atProvider` of every `BucketLifecycleConfiguration`.
+v2 cannot read them and stops reconciling every
+`BucketLifecycleConfiguration` on the management cluster
+(crossplane-contrib/provider-upjet-aws#1980). The v1 provider writes them again
+on every poll, so wait until the pod of the current revision is the only one
+left:
+
+```nohighlight
+kubectl get providers.pkg.crossplane.io upbound-provider-aws-s3 -o jsonpath='{.spec.package}{" "}{.status.currentRevision}{"\n"}'
+kubectl -n crossplane get pods -l pkg.crossplane.io/provider=upbound-provider-aws-s3 -L pkg.crossplane.io/revision
+```
+
+Then run the fix in bash. It reads and patches at `v1beta1`, the storage
+version, so the objects need no conversion. To only validate the patches,
+start it with `bash -s -- --dry-run=server` instead of `bash -s`:
+
+```nohighlight
+bash -s <<'SCRIPT'
+set -euo pipefail
+r=bucketlifecycleconfigurations.v1beta1.s3.aws.upbound.io
+names=$(kubectl get "$r" -o jsonpath='{.items[*].metadata.name}')
+for n in $names; do
+  ops=$(kubectl get "$r" "$n" -o json | jq -c '[paths(scalars) as $p
+    | select($p[0:2] == ["status", "atProvider"] and ($p[-1] | IN("objectSizeGreaterThan", "objectSizeLessThan", "newerNoncurrentVersions")))
+    | select(getpath($p) == "")
+    | {op: "remove", path: ("/" + ($p | map(tostring) | join("/")))}]')
+  if [ "$ops" = "[]" ]; then continue; fi
+  kubectl patch "$r" "$n" --subresource=status --type=json -p "$ops" "$@"
+done
+SCRIPT
+```
+
+The provider retries the list and picks the objects up again. If they are not
+`Synced` a few minutes later, restart it:
+
+```nohighlight
+kubectl get bucketlifecycleconfigurations.v1beta1.s3.aws.upbound.io
+kubectl -n crossplane delete pod -l pkg.crossplane.io/provider=upbound-provider-aws-s3
 ```
 
 ## Using `crossplane` with IAM Roles for Service Accounts

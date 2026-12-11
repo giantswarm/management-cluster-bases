@@ -266,8 +266,8 @@ have a CRD keep it). If the kinds you need are not in the base's `default`
 policy, add a policy of your own, see
 [Managed resource activation](./providers/upbound/aws/docs/README.md#managed-resource-activation).
 Keep the family members you add on the same version as the base's family
-provider. The base itself keeps `s3`, `cloudfront` and `route53` on v1 for
-now, the comments in their files say why.
+provider. The base itself keeps `cloudfront` and `route53` on v1 for now,
+the comments in their files say why.
 
 Commit these changes to git and raise a PR to have this merged into the main
 branch. Once your PR is accepted and merged, crossplane will deploy to your
