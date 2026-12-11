@@ -10,6 +10,6 @@ spec:
   revisionActivationPolicy: Automatic
   revisionHistoryLimit: 1
   skipDependencyResolution: true
-  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-ram:v2.0.2
+  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-ram:v2.10.0
   runtimeConfigRef:
     name: upbound-provider-aws
