@@ -189,7 +189,6 @@ kind keeps logging errors for it until it restarts:
 kubectl -n crossplane delete pod -l pkg.crossplane.io/provider
 ```
 
-
 ## Moving `s3` to v2
 
 Two things break when `upbound-provider-aws-s3` moves from v1 to v2.
@@ -199,22 +198,28 @@ at `v1beta2` to `v1beta1`, and let Flux or Helm apply them. v2 turns
 `rule[].expiration`, `filter`, `abortIncompleteMultipartUpload` and
 `noncurrentVersionExpiration` at `v1beta2` from objects into arrays, so a
 `v1beta2` manifest written for v1 is rejected. `v1beta1` keeps its structure.
-The apply also rewrites the object's managed fields to `v1beta1`, which keeps
-the status fix below away from the conversion webhook. This lists who writes
-which version:
+This lists who writes which version:
 
 ```nohighlight
 kubectl get bucketlifecycleconfigurations.v1beta1.s3.aws.upbound.io -o json --show-managed-fields \
   | jq -r '.items[] | .metadata.name + " " + ([(.metadata.managedFields // [])[] | select(.manager != "provider") | .manager + "@" + .apiVersion] | unique | join(","))'
 ```
 
+Server-side apply writers such as Flux then show up at `v1beta1`. Writers that
+update instead of apply, such as Helm, keep their old `v1beta2` entry when the
+upgrade changes nothing, so run the listing again after the move. With such an
+entry left, the status patch below goes through the conversion webhook, which
+was not tested; on that management cluster run the fix with
+`--dry-run=server` first.
+
 In v2, `filter[].objectSizeGreaterThan`, `filter[].objectSizeLessThan` and
 `newerNoncurrentVersions` are numbers at both versions, in v1 they are
 strings. A manifest that sets them has to change together with the bump.
 
-**After the bump**, fix the status. The v1 provider wrote empty strings for
-these fields into `status.atProvider` of every `BucketLifecycleConfiguration`.
-v2 cannot read them and stops reconciling every
+**After the bump**, fix the status. The v1 provider wrote these fields into
+`status.atProvider` of every `BucketLifecycleConfiguration` as strings, empty
+when the spec does not set them. v2 cannot read a string there and stops
+reconciling every
 `BucketLifecycleConfiguration` on the management cluster
 (crossplane-contrib/provider-upjet-aws#1980). The v1 provider writes them again
 on every poll, so wait until the pod of the current revision is the only one
@@ -237,21 +242,29 @@ names=$(kubectl get "$r" -o jsonpath='{.items[*].metadata.name}')
 for n in $names; do
   ops=$(kubectl get "$r" "$n" -o json | jq -c '[paths(scalars) as $p
     | select($p[0:2] == ["status", "atProvider"] and ($p[-1] | IN("objectSizeGreaterThan", "objectSizeLessThan", "newerNoncurrentVersions")))
-    | select(getpath($p) == "")
-    | {op: "remove", path: ("/" + ($p | map(tostring) | join("/")))}]')
+    | select(getpath($p) | type == "string")
+    | {op: "remove", path: ("/" + ($p | map(tostring) | join("/")))}]') || continue
   if [ "$ops" = "[]" ]; then continue; fi
   kubectl patch "$r" "$n" --subresource=status --type=json -p "$ops" "$@"
 done
 SCRIPT
 ```
 
-The provider retries the list and picks the objects up again. If they are not
-`Synced` a few minutes later, restart it:
+Then restart the provider, so it lists the objects again without waiting for
+its next retry, and check that they are `Synced`:
 
 ```nohighlight
-kubectl get bucketlifecycleconfigurations.v1beta1.s3.aws.upbound.io
 kubectl -n crossplane delete pod -l pkg.crossplane.io/provider=upbound-provider-aws-s3
+kubectl get bucketlifecycleconfigurations.v1beta1.s3.aws.upbound.io
 ```
+
+Once the status is fixed and the objects reconcile again, v2 updates every
+`BucketLifecycleConfiguration` whose spec sets no `filter` once: v1 observed
+the rule with an empty `filter` (`prefix: ""`), and v2 writes it without one.
+Both apply the rule to all objects in the bucket, and rule IDs, status and day
+counts stay the same. Expect one `UpdatedExternalResource` event per object
+and none on the polls after it. Objects whose spec sets `filter` were not
+tested.
 
 ## Using `crossplane` with IAM Roles for Service Accounts
 
