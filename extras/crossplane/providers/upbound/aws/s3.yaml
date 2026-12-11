@@ -10,13 +10,8 @@ spec:
   revisionActivationPolicy: Automatic
   revisionHistoryLimit: 1
   skipDependencyResolution: true
-  # Stays on v1 while the rest of the family is on v2. v2 breaks
-  # BucketLifecycleConfiguration: v1 stored empty strings where v2 expects
-  # numbers (crossplane-contrib/provider-upjet-aws#1980), and the served
-  # v1beta2 turns rule[].expiration, filter, abortIncompleteMultipartUpload and
-  # noncurrentVersionExpiration from objects into arrays. Bump it together with
-  # the charts that render lifecycle configurations and a migration of the
-  # stored objects.
-  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-s3:v1.23.2
+  # The BucketLifecycleConfiguration objects that a v1 provider wrote need a
+  # status fix once this runs v2, see "Moving s3 to v2" in docs/README.md.
+  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-s3:v2.10.0
   runtimeConfigRef:
     name: upbound-provider-aws

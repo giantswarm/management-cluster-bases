@@ -37,7 +37,7 @@ spec:
     - accesskeys.iam.aws.upbound.io
     # upbound-provider-aws-route53 (IRSA, still v1, listed for the move to v2)
     - records.route53.aws.upbound.io
-    # upbound-provider-aws-s3 (still v1, listed for the move to v2)
+    # upbound-provider-aws-s3
     - buckets.s3.aws.upbound.io
     - bucketlifecycleconfigurations.s3.aws.upbound.io
     - bucketobjects.s3.aws.upbound.io
