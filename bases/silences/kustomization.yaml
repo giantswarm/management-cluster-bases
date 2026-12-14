@@ -1,5 +1,6 @@
 namePrefix: common-
 resources:
+  - controlplanejobnotscraped.yaml
   - grafanapostgresqlarchivingfailures.yaml
   - lastetcdbackup2daysold.yaml
   - servicemonitornotscraped.yaml
