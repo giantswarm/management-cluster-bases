@@ -25,10 +25,10 @@ resources:
 
 ## Version Strategy
 
-The `OCIRepository` follows stable `mcp-kubernetes` chart releases in
-`>=1.13.34 <2.0.0`. Flux automatically selects newer patches and minors,
-including 1.14.x. Prereleases, releases below 1.13.34 and 2.x are excluded.
-There is no release-age delay or cap-promotion pull request for this chart.
+The `OCIRepository` follows stable `mcp-kubernetes` chart releases up to a cap,
+`>=1.13.34 <=1.20.0` today. A pull request raises the cap once a test
+installation has run the new release; `tests/extras/test-mcp-kubernetes-version-policy.sh`
+holds the range. Prereleases and releases above the cap are excluded.
 
 Installations inherit this range from the shared base. An installation's
 `OCIRepository` override must retain the same major-version boundary.
