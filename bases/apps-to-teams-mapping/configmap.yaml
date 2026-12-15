@@ -6,8 +6,9 @@ metadata:
   name: apps-to-teams-mapping
   namespace: giantswarm
 data:
+  access-prober: shield
   agent-manager: bumblebee
-  agent-mem-experiments: honeybadger
+  agent-mem-experiments: octopus
   agent-platform-connectivity: bumblebee
   agent-platform-mcps: bumblebee
   agent-platform-operator: bumblebee
@@ -20,152 +21,152 @@ data:
   alertmanager-to-github: moose
   alloy-podlogs-crds: moose
   alloy: moose
-  app-admission-controller: honeybadger
-  app-exporter: honeybadger
-  app-operator: honeybadger
-  appcatalog: honeybadger
-  apptest-app: honeybadger
+  app-admission-controller: octopus
+  app-exporter: octopus
+  app-operator: octopus
+  appcatalog: octopus
+  apptest-app: octopus
   athena: shield
   auth-bundle: shield
-  aws-cloud-controller-manager-app: phoenix
-  aws-ebs-csi-driver-bundle: phoenix
-  aws-ebs-csi-driver-servicemonitors: phoenix
-  aws-ebs-csi-driver: phoenix
-  aws-efs-csi-driver-bundle: phoenix
-  aws-efs-csi-driver: phoenix
-  aws-lb-controller-bundle: phoenix
-  aws-load-balancer-controller: phoenix
-  aws-node-termination-handler: phoenix
-  aws-nth-bundle: phoenix
-  aws-pod-identity-webhook: phoenix
-  aws-resolver-rules-operator: phoenix
-  aws-vpc-operator: phoenix
-  azure-aks-extras: phoenix
-  azure-cloud-controller-manager-app: phoenix
-  azure-cloud-node-manager-app: phoenix
-  azure-private-dns-crossplane-resources: phoenix
-  azure-private-endpoint-operator: phoenix
-  azure-workload-identity-webhook: phoenix
-  azuredisk-csi-driver-app: phoenix
-  azurefile-csi-driver-app: phoenix
+  aws-cloud-controller-manager-app: octopus
+  aws-ebs-csi-driver-bundle: octopus
+  aws-ebs-csi-driver-servicemonitors: octopus
+  aws-ebs-csi-driver: octopus
+  aws-efs-csi-driver-bundle: octopus
+  aws-efs-csi-driver: octopus
+  aws-lb-controller-bundle: octopus
+  aws-load-balancer-controller: octopus
+  aws-node-termination-handler: octopus
+  aws-nth-bundle: octopus
+  aws-pod-identity-webhook: shield
+  aws-resolver-rules-operator: octopus
+  aws-vpc-operator: octopus
+  azure-aks-extras: octopus
+  azure-cloud-controller-manager-app: octopus
+  azure-cloud-node-manager-app: octopus
+  azure-private-dns-crossplane-resources: octopus
+  azure-private-endpoint-operator: octopus
+  azure-workload-identity-webhook: shield
+  azuredisk-csi-driver-app: octopus
+  azurefile-csi-driver-app: octopus
   backstage: bumblebee
   beekeeper: bumblebee
   buzz: bumblebee
-  capa-iam-operator: phoenix
-  capa-karpenter-taint-remover: phoenix
-  capz-crossplane-resources: phoenix
-  cert-exporter: tenet
+  capa-iam-operator: shield
+  capa-karpenter-taint-remover: moose
+  capz-crossplane-resources: octopus
+  cert-exporter: moose
   cert-manager-app: shield
   cert-manager-crossplane-resources: shield
-  chart-operator-extensions: honeybadger
-  chart-operator: honeybadger
-  cilium-crossplane-resources: phoenix
-  cilium-extensions: cabbage
-  cilium-servicemonitors: cabbage
-  cilium: cabbage
-  cloud-provider-cloud-director: rocket
-  cloud-provider-vsphere: rocket
+  chart-operator-extensions: octopus
+  chart-operator: octopus
+  cilium-crossplane-resources: octopus
+  cilium-extensions: octopus
+  cilium-servicemonitors: octopus
+  cilium: octopus
+  cloud-provider-cloud-director: octopus
+  cloud-provider-vsphere: octopus
   cloudnative-pg: shield
-  cloudwatch-exporter: cabbage
-  cluster-aks: phoenix
-  cluster-api-cleaner-cloud-director: rocket
-  cluster-api-cleaner-vsphere: rocket
-  cluster-api-control-plane-provider-kamaji: rocket
-  cluster-api-events: tenet
-  cluster-api-ipam-provider-in-cluster: rocket
-  cluster-api-monitoring: tenet
-  cluster-api-provider-aws: phoenix
-  cluster-api-provider-azure: phoenix
-  cluster-api-provider-cloud-director: rocket
-  cluster-api-provider-proxmox: rocket
-  cluster-api-provider-vsphere: rocket
-  cluster-api: tenet
-  cluster-apps-operator: honeybadger
-  cluster-autoscaler-app: tenet
-  cluster-autoscaler-crossplane-resources: tenet
-  cluster-aws: phoenix
-  cluster-azure: phoenix
-  cluster-cleaner: tenet
-  cluster-cloud-director: rocket
-  cluster-eks: phoenix
+  cloudwatch-exporter: moose
+  cluster-aks: octopus
+  cluster-api-cleaner-cloud-director: octopus
+  cluster-api-cleaner-vsphere: octopus
+  cluster-api-control-plane-provider-kamaji: octopus
+  cluster-api-events: octopus
+  cluster-api-ipam-provider-in-cluster: octopus
+  cluster-api-monitoring: octopus
+  cluster-api-provider-aws: octopus
+  cluster-api-provider-azure: octopus
+  cluster-api-provider-cloud-director: octopus
+  cluster-api-provider-proxmox: octopus
+  cluster-api-provider-vsphere: octopus
+  cluster-api: octopus
+  cluster-apps-operator: octopus
+  cluster-autoscaler-app: moose
+  cluster-autoscaler-crossplane-resources: moose
+  cluster-aws: octopus
+  cluster-azure: octopus
+  cluster-cleaner: moose
+  cluster-cloud-director: octopus
+  cluster-eks: octopus
   cluster-manager: bumblebee
-  cluster-probes: phoenix
-  cluster-proxmox: rocket
-  cluster-vsphere: rocket
-  cluster: tenet
+  cluster-probes: octopus
+  cluster-proxmox: octopus
+  cluster-vsphere: octopus
+  cluster: octopus
   connector-manager: bumblebee
-  coredns-app: cabbage
-  coredns-extensions: cabbage
+  coredns-app: octopus
+  coredns-extensions: octopus
   credential-api: bumblebee
-  crossplane-app-platform: honeybadger
-  crossplane-fn-irsa: phoenix
-  crossplane-fn-mcoidc: phoenix
-  crossplane: honeybadger
-  csi-driver-nfs: rocket
-  csi-external-snapshotter-app: rocket
+  crossplane-app-platform: octopus
+  crossplane-fn-irsa: shield
+  crossplane-fn-mcoidc: shield
+  crossplane: octopus
+  csi-driver-nfs: octopus
+  csi-external-snapshotter-app: octopus
   dashboards: moose
   debug-toolbox: planeteers
-  deletion-blocker-operator: rocket
-  devctl: honeybadger
+  deletion-blocker-operator: octopus
+  devctl: octopus
   dex-app: shield
   dex-operator: shield
   dicebear: bumblebee
-  dns-operator-azure: phoenix
-  dns-operator-route53: rocket
+  dns-operator-azure: octopus
+  dns-operator-route53: octopus
   docs-indexer-app: bumblebee
   docs-proxy-app: bumblebee
-  encryption-config-hasher: tenet
-  encryption-provider-operator: tenet
-  envoy-gateway: cabbage
-  etcd-backup-operator: tenet
-  etcd-defrag: tenet
-  etcd-kubernetes-resources-count-exporter: tenet
-  event-exporter-app: tenet
+  encryption-config-hasher: octopus
+  encryption-provider-operator: octopus
+  envoy-gateway: octopus
+  etcd-backup-operator: octopus
+  etcd-defrag: octopus
+  etcd-kubernetes-resources-count-exporter: moose
+  event-exporter-app: octopus
   exception-recommender: shield
-  external-dns-app: cabbage
-  external-dns-crossplane-resources: cabbage
-  external-secrets: honeybadger
+  external-dns-app: octopus
+  external-dns-crossplane-resources: octopus
+  external-secrets: octopus
   falco: shield
   fluent-logshipping-app: moose
-  flux-app: honeybadger
-  flux-operator: honeybadger
+  flux-app: octopus
+  flux-operator: octopus
   fulfillment: planeteers
-  gateway-api-bundle: cabbage
-  gateway-api-config: cabbage
-  gateway-api-crds: cabbage
+  gateway-api-bundle: octopus
+  gateway-api-config: octopus
+  gateway-api-crds: octopus
   gel: shield
   giantswarm-platform-manager: bumblebee
-  giantswarm-repo-manager: bumblebee
-  goldilocks: tenet
+  giantswarm-repo-manager: octopus
+  goldilocks: moose
   google-access-token-credential-provider: bumblebee
   gpu-node-pool: bumblebee
-  gpu-operator: tenet
+  gpu-operator: octopus
   grafana-organization: shield
   grafana: moose
   handbook: team
   happa: bumblebee
   headlamp: planeteers
-  hello-world: honeybadger
-  hr-recovery-controller: bumblebee
-  image-distribution-operator: rocket
-  important-service: honeybadger
-  ingress-nginx: cabbage
+  hello-world: octopus
+  hr-recovery-controller: octopus
+  image-distribution-operator: octopus
+  important-service: octopus
+  ingress-nginx: octopus
   inspektor-gadget: planeteers
-  irsa-servicemonitors: phoenix
+  irsa-servicemonitors: shield
   jiralert: shield
-  k6-operator: cabbage
-  k8s-audit-metrics: tenet
-  k8s-dns-node-cache-app: cabbage
+  k6-operator: moose
+  k8s-audit-metrics: moose
+  k8s-dns-node-cache-app: octopus
   kagent-crds: bumblebee
   kagent: bumblebee
-  kamaji-etcd: rocket
-  kamaji: rocket
-  karpenter-bundle: phoenix
-  karpenter-crossplane-resources: phoenix
-  karpenter: phoenix
+  kamaji-etcd: octopus
+  kamaji: octopus
+  karpenter-bundle: moose
+  karpenter-crossplane-resources: moose
+  karpenter: moose
   keda: moose
   klaus-gateway: bumblebee
-  konfigure-operator: honeybadger
+  konfigure-operator: octopus
   kserve-crd: bumblebee
   kserve-llmisvc-crd: bumblebee
   kserve-llmisvc-resources: bumblebee
@@ -173,40 +174,40 @@ data:
   kserve-runtime-configs: bumblebee
   kube-downscaler: planeteers
   kube-prometheus-stack: moose
-  kube-state-metrics: tenet
-  kube-vip-cloud-provider: rocket
-  kube-vip: rocket
-  kubeedge-cloudcore: rocket
+  kube-state-metrics: moose
+  kube-vip-cloud-provider: octopus
+  kube-vip: octopus
+  kubeedge-cloudcore: octopus
   kubescape: shield
   kyverno-crds: shield
   kyverno-playground: shield
-  kyverno-policies-connectivity: cabbage
-  kyverno-policies-dx: honeybadger
+  kyverno-policies-connectivity: octopus
+  kyverno-policies-dx: octopus
   kyverno-policies-observability: moose
-  kyverno-policies-ux: honeybadger
+  kyverno-policies-ux: octopus
   kyverno-policies: shield
   kyverno-policy-operator: shield
   kyverno: shield
-  local-path-provisioner: rocket
+  local-path-provisioner: octopus
   loki: moose
-  marge: bumblebee
+  marge: octopus
   mcp-capi: bumblebee
   mcp-kubernetes: bumblebee
   mcp-observability-platform: moose
   mcp-prometheus: moose
   mcp-timescale: bumblebee
   metrics-server-app: moose
-  microservices-demo-app: cabbage
+  microservices-demo-app: octopus
   mimir: moose
   model-manager: bumblebee
-  multus-cni: rocket
+  multus-cni: octopus
   muster-crds: bumblebee
   muster: bumblebee
   n8n: planeteers
-  net-exporter: cabbage
-  network-policies: cabbage
-  node-exporter-app: tenet
-  node-problem-detector: phoenix
+  net-exporter: moose
+  network-policies: shield
+  node-exporter-app: moose
+  node-problem-detector: octopus
   nos: planeteers
   observability-bundle: moose
   observability-operator: moose
@@ -222,32 +223,32 @@ data:
   plugin-barman-cloud: moose
   policy-api-crds: shield
   policy-meta-operator: shield
-  priority-classes: tenet
+  priority-classes: octopus
   pro: planeteers
-  prometheus-blackbox-exporter: phoenix
+  prometheus-blackbox-exporter: moose
   prometheus-operator-crd: moose
   prometheus-remotewrite: moose
   prometheus-rules: moose
-  proxmox-cloud-controller-manager: rocket
-  proxmox-csi-plugin: rocket
-  proxysocks: cabbage
+  proxmox-cloud-controller-manager: octopus
+  proxmox-csi-plugin: octopus
+  proxysocks: octopus
   pyroscope: moose
-  rancher-fleet: rocket
+  rancher-fleet: octopus
   rbac-bootstrap: shield
   rbac-operator: shield
-  release-aks: phoenix
-  release-aws: phoenix
-  release-azure: phoenix
-  release-cloud-director: rocket
-  release-eks: phoenix
-  release-exporter: planeteers
-  release-proxmox: rocket
-  release-test-app: honeybadger
-  release-vsphere: rocket
+  release-aks: octopus
+  release-aws: octopus
+  release-azure: octopus
+  release-cloud-director: octopus
+  release-eks: octopus
+  release-exporter: octopus
+  release-proxmox: octopus
+  release-test-app: octopus
+  release-vsphere: octopus
   reports-server: shield
-  resource-police: phoenix
+  resource-police: moose
   sbom-advisory-operator: shield
-  schema-server: honeybadger
+  schema-server: octopus
   search-mcp: bumblebee
   security-bundle: shield
   security-profiles-operator: shield
@@ -256,31 +257,31 @@ data:
   skill-manager: bumblebee
   sloth-rules: moose
   sloth: moose
-  squid-proxy: phoenix
+  squid-proxy: octopus
   starboard-exporter: shield
   strimzi-kafka-operator: moose
-  sveltos-dashboard: honeybadger
-  sveltos: honeybadger
+  sveltos-dashboard: octopus
+  sveltos: octopus
   swarmshop: bumblebee
-  team-stamper: honeybadger
-  tekton-dashboard-loki-proxy: tenet
+  team-stamper: octopus
+  tekton-dashboard-loki-proxy: octopus
   teleport-exporter: shield
   teleport-kube-agent: shield
   teleport-operator: shield
   teleport-tbot: shield
   tempo: moose
-  test-app: honeybadger
+  test-app: octopus
   toolchain-manager: bumblebee
   trivy-operator: shield
   trivy: shield
   tunnelport: bumblebee
   valkey: bumblebee
-  velero: tenet
-  vertical-pod-autoscaler-app: tenet
-  vertical-pod-autoscaler-crd: tenet
+  velero: octopus
+  vertical-pod-autoscaler-app: moose
+  vertical-pod-autoscaler-crd: moose
   vllm: bumblebee
   vm-manager: bumblebee
-  vsphere-csi-driver: rocket
-  whereabouts: rocket
+  vsphere-csi-driver: octopus
+  whereabouts: octopus
   workspace-manager: bumblebee
-  zot: honeybadger
+  zot: octopus

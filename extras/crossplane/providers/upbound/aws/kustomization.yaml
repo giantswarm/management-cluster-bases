@@ -6,6 +6,7 @@ resources:
 - ec2.yaml
 - iam.yaml
 - kms.yaml
+- managedresourceactivationpolicy.yaml
 - polex.yaml
 - ram.yaml
 - s3.yaml
