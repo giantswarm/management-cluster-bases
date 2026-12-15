@@ -29,6 +29,7 @@ spec:
     # upbound-provider-aws-iam
     - roles.iam.aws.upbound.io
     - rolepolicies.iam.aws.upbound.io
+    - rolepolicyattachments.iam.aws.upbound.io
     - policies.iam.aws.upbound.io
     - instanceprofiles.iam.aws.upbound.io
     - openidconnectproviders.iam.aws.upbound.io
