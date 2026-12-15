@@ -66,7 +66,7 @@ patches:
         path: "./management-clusters/MC_NAME/crossplane/providers"
         postBuild:
           substitute:
-            awsversion: 0.43.1
+            awsversion: 1.23.2
             kubernetesversion: 0.9.0
             azureversion: 0.0.0
             gcpversion: 0.0.0
@@ -247,7 +247,7 @@ spec:
   revisionActivationPolicy: Automatic
   revisionHistoryLimit: 0
   skipDependencyResolution: true
-  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-ec2:v1.21.0
+  package: gsoci.azurecr.io/giantswarm/upbound-provider-aws-ec2:v1.23.2
   runtimeConfigRef:
     name: upbound-provider-aws
 ```
