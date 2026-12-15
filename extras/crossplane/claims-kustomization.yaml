@@ -22,5 +22,3 @@ spec:
     name: management-clusters-fleet
     namespace: flux-giantswarm
   timeout: 3m
-  postBuild:
-    substitute: {}
