@@ -11,7 +11,7 @@ spec:
   activate:
     # upbound-provider-aws-acm
     - certificates.acm.aws.upbound.io
-    # upbound-provider-aws-cloudfront (IRSA, still v1, listed for the move to v2)
+    # upbound-provider-aws-cloudfront (IRSA)
     - distributions.cloudfront.aws.upbound.io
     - originaccessidentities.cloudfront.aws.upbound.io
     # upbound-provider-aws-cloudwatchevents, upbound-provider-aws-cloudwatchlogs
@@ -36,7 +36,7 @@ spec:
     - users.iam.aws.upbound.io
     - userpolicyattachments.iam.aws.upbound.io
     - accesskeys.iam.aws.upbound.io
-    # upbound-provider-aws-route53 (IRSA, still v1, listed for the move to v2)
+    # upbound-provider-aws-route53 (IRSA)
     - records.route53.aws.upbound.io
     # upbound-provider-aws-s3
     - buckets.s3.aws.upbound.io
