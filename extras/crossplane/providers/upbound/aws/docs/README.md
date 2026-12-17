@@ -117,10 +117,8 @@ kube-apiserver memory.
 
 The policy only applies to providers with the `SafeStart` capability, which
 the Upbound AWS providers have from v2.0.0. Providers still on v1 keep all
-their kinds active, whatever the policy lists: `cloudfront` and `route53`
-(v2 removes `spec.forProvider.region`, which the `crossplane-fn-irsa`
-composition sets), and members a management cluster adds itself with
-`${awsversion}` below v2.
+their kinds active, whatever the policy lists. That applies to members a
+management cluster adds itself with `${awsversion}` below v2.
 
 To use a kind that is not listed, add a policy of your own next to the
 provider in your management clusters repository. Policies are combined: an MRD
