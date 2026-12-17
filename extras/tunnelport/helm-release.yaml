@@ -1,0 +1,34 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tunnelport
+  namespace: flux-giantswarm
+spec:
+  releaseName: tunnelport
+  chartRef:
+    kind: OCIRepository
+    name: tunnelport
+    namespace: flux-giantswarm
+  interval: 10m
+  targetNamespace: tunnelport-system
+  timeout: 10m
+  install:
+    remediation:
+      retries: 10
+      remediateLastFailure: false
+  upgrade:
+    remediation:
+      retries: 10
+      remediateLastFailure: false
+  values:
+    imagePullSecret: ""
+    installNamespace: tunnelport-system
+    teleport:
+      clusterName: teleport.giantswarm.io
+      proxyAddr: teleport.giantswarm.io:443
+    monitoring:
+      prometheusRule:
+        labels:
+          observability.giantswarm.io/tenant: giantswarm
+    trustBundle:
+      enabled: false
