@@ -1,6 +1,6 @@
 # Managed in https://github.com/giantswarm/github/tree/main/repositories/override/management-cluster-bases/CODEOWNERS
 
-* @giantswarm/team-honeybadger
+* @giantswarm/team-octopus
 
 # Bumblebee extras: agent platform, backstage, marge and the MCP servers (mcp-capi and mcp-kubernetes with their Valkey stores)
 /extras/agent-platform/ @giantswarm/team-bumblebee
