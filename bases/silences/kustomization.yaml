@@ -4,3 +4,4 @@ resources:
   - grafanapostgresqlarchivingfailures.yaml
   - lastetcdbackup2daysold.yaml
   - servicemonitornotscraped.yaml
+  - skillmanagerdexclient.yaml
