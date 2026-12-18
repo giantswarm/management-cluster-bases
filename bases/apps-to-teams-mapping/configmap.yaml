@@ -113,8 +113,8 @@ data:
   dicebear: bumblebee
   dns-operator-azure: octopus
   dns-operator-route53: octopus
-  docs-indexer-app: bumblebee
-  docs-proxy-app: bumblebee
+  docs-indexer-app: falcon
+  docs-proxy-app: falcon
   encryption-config-hasher: octopus
   encryption-provider-operator: octopus
   envoy-gateway: octopus
@@ -249,11 +249,11 @@ data:
   resource-police: moose
   sbom-advisory-operator: shield
   schema-server: octopus
-  search-mcp: bumblebee
+  search-mcp: falcon
   security-bundle: shield
   security-profiles-operator: shield
   silence-operator: moose
-  sitesearch: bumblebee
+  sitesearch: falcon
   skill-manager: bumblebee
   sloth-rules: moose
   sloth: moose
