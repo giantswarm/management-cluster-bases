@@ -142,12 +142,15 @@ kubectl get managedresourcedefinitions
 
 The `default` policy lists no kinds of `upbound-provider-aws-kms` and
 `upbound-provider-aws-ram`, because no management cluster uses them. Crossplane
-starts a provider revision with no active kinds at 0 replicas, so both run no
-pod. It does not scale a running revision down when its last kind goes away.
+starts a provider revision with no active kinds at 0 replicas, so a kms or ram
+revision that starts this way runs no pod. A revision that is already running
+keeps its pod when its last kind goes away.
+
 A management cluster that needs a kms or ram kind, for example for a
 composition that creates a KMS key, needs a policy of its own for it first.
-Until then the API server rejects those objects, because their CRD does not
-exist.
+Without one, the API server rejects those objects where the CRD does not exist.
+Where the CRD is still there from v1, the cleanup below removes it if it has no
+objects.
 
 An MRD cannot go back from `Active` to `Inactive`. Already-active, unused kinds
 keep their CRDs until the MRD and the CRD are both deleted (the CRD also has
@@ -198,13 +201,22 @@ kubectl -n crossplane delete pod -l pkg.crossplane.io/provider
 
 The deleted MRDs come back `Inactive` within a minute or two. If one stays
 missing for several minutes (seen with `upbound-provider-aws-sqs`), make
-Crossplane reconcile the current revision of its provider with an annotation,
-then remove the annotation again:
+Crossplane reconcile the current revision of its provider with an annotation.
+Set `mrd` to the missing MRD from `unused.txt` and `provider` to its provider:
 
 ```nohighlight
-rev=$(kubectl get providers.pkg.crossplane.io upbound-provider-aws-sqs -o jsonpath='{.status.currentRevision}')
+mrd=MRD_NAME
+provider=upbound-provider-aws-sqs
+rev=$(kubectl get providers.pkg.crossplane.io "$provider" -o jsonpath='{.status.currentRevision}')
 kubectl annotate providerrevisions.pkg.crossplane.io "$rev" cleanup.giantswarm.io/reconcile="$(date +%s)" --overwrite
-kubectl get managedresourcedefinitions | grep sqs
+kubectl get managedresourcedefinition "$mrd" -o jsonpath='{.spec.state}{"\n"}'
+```
+
+The last command fails with `NotFound` while the MRD is missing. Repeat it until
+it prints `Inactive`, for each missing MRD of this provider. Then remove the
+annotation again in the same shell:
+
+```nohighlight
 kubectl annotate providerrevisions.pkg.crossplane.io "$rev" cleanup.giantswarm.io/reconcile-
 ```
 
