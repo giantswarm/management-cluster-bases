@@ -124,6 +124,14 @@ patches:
           - --enable-leader-election
           - --storage-path=/data
           - "--storage-adv-addr=source-controller.$(RUNTIME_NAMESPACE).svc"
+  - target:
+      kind: VerticalPodAutoscaler
+      name: source-controller
+      namespace: flux-giantswarm
+    patch: |-
+      - op: replace
+        path: /spec/updatePolicy/updateMode
+        value: Initial
 resources:
   - resource-kyverno-policies.yaml
   - resource-namespace.yaml
