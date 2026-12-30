@@ -126,7 +126,7 @@ jobs:
               comment_id: Number(process.env.COMMENT_ID),
             });
       - name: Create or update validation comment
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        uses: peter-evans/create-or-update-comment@e9ce7558a3004160b6faead2e02f5b034f67f4ce # v5.0.2
         if: ${{ steps.diff.outputs.stdout != '' }}
         with:
           issue-number: ${{ github.event.pull_request.number }}
